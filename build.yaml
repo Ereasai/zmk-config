@@ -18,3 +18,8 @@
 #     artifact-name: corne_left_with_studio
 #
 ---
+include:
+  - board: adv360pro_left
+  - board: adv360pro_right
+  - board: seeeduino_xiao_ble
+    shield: hummingbird

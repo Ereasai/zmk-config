@@ -12,7 +12,7 @@
 
         default_layer {
             bindings = <
-                &none    &kp UP   &kp SPACE
+                &none    &kp UP   &kp LC(LS(D))
                 &kp LEFT &kp DOWN &kp RIGHT
             >;
         };

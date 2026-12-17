@@ -4,17 +4,26 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/bt.h>
 
 / {
     // Define a default keymap here.
     // See https://zmk.dev/docs/development/hardware-integration/new-shield#default-keymap.
+    behaviors {
+        connection_tap: connection_tap {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&out OUT_TOG>, <&bt BT_CLR>;
+        };
+    };
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
             bindings = <
-                &none    &kp UP   &kp LC(LS(D))
-                &out OUT_TOG &kp DOWN &kp ENTER
+                &none           &kp UP   &kp LC(LS(D))
+                &connection_tap &kp DOWN &kp ENTER
             >;
         };
     };
